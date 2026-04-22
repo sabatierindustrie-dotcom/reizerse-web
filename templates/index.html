@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reizerse - Réparation</title>
+</head>
+<body>
+    <div class="container">
+        <h1 class="glitch" data-text="REIZERSE">REIZERSE</h1>
+        <p>Expertise Hardware à Marseille</p>
+        
+        <form action="/commander" method="POST">
+            <input type="text" name="nom" placeholder="Nom Complet" required>
+            <input type="tel" name="telephone" placeholder="N° Téléphone" required>
+            <input type="text" name="appareil" placeholder="Modèle de l'appareil" required>
+            
+            <select name="arrondissement" required>
+                <option value="" disabled selected>Votre Arrondissement</option>
+                {% for i in range(1, 17) %}
+                <option value="{{ i }}">{{ i }}{{ 'er' if i == 1 else 'ème' }} arr.</option>
+                {% endfor %}
+            </select>
+            
+            <textarea name="probleme" placeholder="Décrivez la panne..." rows="4"></textarea>
+            
+            <div class="security-badge">
+                🔒 Connexion sécurisée : vos données sont privées.
+            </div>
+            
+            <button type="submit">CONFIRMER LA RÉPARATION</button>
+        </form>
+    </div>
+</body>
+</html>

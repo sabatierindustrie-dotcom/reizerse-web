@@ -1,0 +1,68 @@
+:root {
+  --neon-blue: #00e5ff;
+  --neon-green: #39ff14;
+  --dark-bg: #0b1120;
+  --text-white: #ffffff;
+  --neon-glow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+}
+
+body {
+  background-color: var(--dark-bg);
+  color: var(--text-white);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container { width: 100%; max-width: 400px; text-align: center; }
+
+/* Logo Glitch Sporadique */
+.glitch {
+  font-size: 3rem;
+  font-weight: bold;
+  text-shadow: var(--neon-glow);
+  animation: glitch-sporadique 5s infinite;
+  margin-bottom: 10px;
+}
+
+@keyframes glitch-sporadique {
+  0%, 90% { transform: translate(0); }
+  91% { transform: translate(-3px, 1px); color: var(--neon-blue); }
+  93% { transform: translate(3px, -1px); color: #ff00c1; }
+  95% { transform: translate(-2px, -1px); }
+  100% { transform: translate(0); }
+}
+
+/* Formulaire Clean Tech */
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.2);
+  color: white;
+  border-radius: 5px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  background: transparent;
+  border: 2px solid var(--neon-blue);
+  color: var(--neon-blue);
+  font-weight: bold;
+  box-shadow: var(--neon-glow);
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+/* Badge Sécurité */
+.security-badge {
+  color: var(--neon-green);
+  font-size: 0.8rem;
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
